@@ -1,0 +1,49 @@
+SELECT
+    dst.ip_address AS destination_ip,
+    c.protocol,
+    c.dst_port,
+    c.timestamp
+FROM connections c
+JOIN ips src ON c.src_ip_id = src.id
+JOIN ips dst ON c.dst_ip_id = dst.id
+WHERE src.ip_address = '192.168.1.73';
+
+SELECT
+    src.ip_address AS source_ip,
+    c.protocol,
+    c.src_port,
+    c.timestamp
+FROM connections c
+JOIN ips src ON c.src_ip_id = src.id
+JOIN ips dst ON c.dst_ip_id = dst.id
+WHERE dst.ip_address = '192.168.1.73';
+
+SELECT
+    src.ip_address AS src_ip,
+    dst.ip_address AS dst_ip,
+    c.protocol,
+    c.timestamp,
+    c.pkt_len,
+    c.ip_ttl,
+    c.icmp_type,
+    c.icmp_code,
+    c.icmp_id,
+    c.icmp_seq,
+    c.icmp_checksum
+FROM connections AS c
+JOIN ips AS src
+    ON c.src_ip_id = src.id
+JOIN ips AS dst
+    ON c.dst_ip_id = dst.id
+WHERE c.protocol = 1;
+
+
+SELECT
+    src.ip_address AS source_ip,
+    dst.ip_address AS destination_ip,
+    c.protocol,
+    c.dst_port,
+    c.timestamp
+FROM connections c
+JOIN ips src ON c.src_ip_id = src.id
+JOIN ips dst ON c.dst_ip_id = dst.id
