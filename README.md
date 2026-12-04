@@ -24,13 +24,8 @@ make run
 ```
 
 running the program will display all of the pcap data being actively read into the database
-the program will prompt you to open the terminal if you want to test some queries
-pressing enter in the terminal running the program will reset the database and close the program
+the program will run a dfs to find the longest communication chain in the network
 
-Example query:
-```
-SELECT * FROM connections WHERE protocol==1
-```
 ## Cleanup
 to remove virtual environment run:
 ```bash
