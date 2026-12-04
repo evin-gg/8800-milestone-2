@@ -23,8 +23,7 @@ to run the program run:
 make run
 ```
 
-running the program will display all of the pcap data being actively read into the database
-the program will run a dfs to find the longest communication chain in the network
+running the program will display all of the pcap data being actively read into the database. The program will run a dfs search to find the longest communication chain in the network pcap
 
 ## Cleanup
 to remove virtual environment run:

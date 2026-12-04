@@ -51,7 +51,7 @@ class Database:
 
     def create_ip_table(self):
         query = """
-        CREATE TABLE ips (
+        CREATE TABLE IF NOT EXISTS ips (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             ip_address TEXT NOT NULL UNIQUE
         );

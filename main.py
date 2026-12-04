@@ -99,7 +99,21 @@ def main():
     
     # input("[SYSTEM] Query Database in another terminal")
     conns = db.get_connections()
+
+    db = Database()
+
+    print("Database Connections:")
+
+    for connection in conns:
+        print(connection)
+
+
     graph = build_graph(conns)
+
+    print("Initialized Graph:")
+    print(graph)
+
+
     path = find_longest_path(graph)
 
 
