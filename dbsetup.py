@@ -18,8 +18,8 @@ class Database:
         CREATE TABLE IF NOT EXISTS connections (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
 
-            src_ip_id TEXT NOT NULL,
-            dst_ip_id TEXT NOT NULL,
+            src_ip_id INTEGER NOT NULL,
+            dst_ip_id INTEGER NOT NULL,
             protocol TEXT NOT NULL,
 
             src_port INTEGER,
@@ -100,7 +100,6 @@ class Database:
     def close(self):
         self.conn.close()
 
-
     def create_ip(self, ip):
         cursor = self.conn.cursor()
 
@@ -170,3 +169,14 @@ class Database:
         ))
 
         self.conn.commit()
+
+    def get_connections(self):
+        query = """
+            SELECT src.ip_address, dst.ip_address, c.timestamp
+            FROM connections c
+            JOIN ips src ON c.src_ip_id = src.id
+            JOIN ips dst ON c.dst_ip_id = dst.id
+            ORDER BY c.timestamp ASC;
+        """
+
+        return self.conn.execute(query).fetchall()

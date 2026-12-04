@@ -3,7 +3,7 @@ from dbsetup import Database
 from connection import Connection
 
 from scapy.all import PcapReader, IP, TCP, UDP, ICMP, DNS # type: ignore
-
+from search import build_graph, find_longest_path
 
 # global
 ip_collection = set()
@@ -83,8 +83,6 @@ def process_packet(p: PcapReader, db: Database):
         db.add_connection(conn)
     return 0
     
-
-
 def main():
 
     #db setup
@@ -99,10 +97,17 @@ def main():
     flag = process_packet(reader, db)
 
     
-    input("[SYSTEM] Query Database in another terminal")
+    # input("[SYSTEM] Query Database in another terminal")
+    conns = db.get_connections()
+    graph = build_graph(conns)
+    path = find_longest_path(graph)
+
+
+    print("\n\nLongest communication path:")
+    print(" -> ".join(path))
 
     # end program
-    print("[SYSTEM] Closing Program")
+    print("\n[SYSTEM] Closing Program")
     reader.close()
     db.clear_db()
     db.close()
